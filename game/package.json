@@ -1,0 +1,23 @@
+{
+  "name": "heart-encounter",
+  "version": "1.0.0",
+  "description": "心动邂逅 - 恋爱抽卡游戏",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pinia": "^2.1.7",
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "concurrently": "^8.2.2",
+    "electron": "^28.3.3",
+    "vite": "^5.2.0",
+    "wait-on": "^7.2.0"
+  }
+}

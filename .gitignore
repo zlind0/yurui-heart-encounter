@@ -1,0 +1,67 @@
+# .gitignore for heart-encounter (Electron + Vue + Vite)
+# Keep project source and icons; ignore build artifacts, dependencies, secrets and OS/IDE files.
+
+### Node
+node_modules/
+
+### Build outputs
+dist/
+build/
+out/
+release/
+dist_electron/
+
+### Vite / cache
+.vite/
+.vitepress/
+.cache/
+.tmp/
+
+### Environment / secrets
+.env
+.env.*.local
+.env.local
+
+### Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+debug.log*
+logs/
+
+### OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.AppleDouble
+.LSOverride
+
+### IDE / Editor
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+### Tests / coverage
+coverage/
+.nyc_output/
+coverage-final.json
+
+### Misc
+*.tgz
+*.gz
+*.zip
+*.tmp
+*.temp
+*.log
+
+### Electron packager / builder outputs
+*.AppImage
+*.dmg
+*.exe
+*.AppDir/
+electron-builder-cache/
+
+# NOTE: keep lockfiles (package-lock.json / yarn.lock) and the `icons/` directory in the repo.
+node_modules
