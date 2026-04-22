@@ -1,6 +1,9 @@
 <template>
   <nav class="navbar">
-    <div class="nav-left">
+    <div v-if="isMac" class="mac-window-controls">
+      <button class="mac-close-btn" @click="handleClose" aria-label="Close"></button>
+    </div>
+    <div class="nav-left" :style="isMac ? { marginLeft: '48px' } : {}">
       <span class="logo">💕 心动邂逅</span>
     </div>
     <div class="nav-center">
@@ -40,6 +43,13 @@ import { useGameStore } from '../store/gameStore.js'
 
 const route = useRoute()
 const store = useGameStore()
+
+// Detect macOS (provided by preload)
+const isMac = typeof window !== 'undefined' && window.electronAPI && window.electronAPI.platform === 'darwin'
+
+function handleClose() {
+  if (window?.electronAPI?.closeWindow) window.electronAPI.closeWindow()
+}
 </script>
 
 <style scoped>
@@ -59,6 +69,7 @@ const store = useGameStore()
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(155, 89, 182, 0.25);
   box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  -webkit-app-region: drag;
 }
 
 .logo {
@@ -108,6 +119,39 @@ const store = useGameStore()
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+/* Make interactive elements clickable even though the navbar is draggable */
+.logo,
+.nav-link,
+.nav-right,
+.mac-window-controls,
+.mac-close-btn {
+  -webkit-app-region: no-drag;
+}
+
+.mac-window-controls {
+  position: absolute;
+  left: 20px;
+  top: calc(var(--nav-height) / 2 - 8px);
+  display: flex;
+  gap: 8px;
+  z-index: 110;
+}
+
+.mac-close-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25) inset;
+}
+
+.mac-close-btn:hover {
+  filter: brightness(0.95);
 }
 
 .currency {

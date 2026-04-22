@@ -1,4 +1,4 @@
-const { app, BrowserWindow, protocol, net } = require('electron')
+const { app, BrowserWindow, protocol, net, ipcMain } = require('electron')
 const path = require('path')
 const { pathToFileURL } = require('url')
 
@@ -23,9 +23,20 @@ function createWindow() {
     },
     backgroundColor: '#1a0533',
     title: '心动邂逅',
-    titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
+    // Use a hidden title bar on macOS so we can render a custom control
+    // and remove the native yellow/green buttons.
+    titleBarStyle: process.platform === 'darwin' ? 'hidden' : 'default',
     show: false,
   })
+
+  // On macOS hide the native traffic light buttons (we provide custom controls).
+  if (process.platform === 'darwin' && typeof win.setWindowButtonVisibility === 'function') {
+    try {
+      win.setWindowButtonVisibility(false)
+    } catch (err) {
+      console.error('setWindowButtonVisibility failed:', err)
+    }
+  }
 
   win.once('ready-to-show', () => win.show())
 
@@ -51,6 +62,12 @@ app.whenReady().then(() => {
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
+})
+
+// IPC handlers for simple window controls from the renderer
+ipcMain.on('app-close', () => {
+  const win = BrowserWindow.getFocusedWindow()
+  if (win) win.close()
 })
 
 app.on('window-all-closed', () => {
