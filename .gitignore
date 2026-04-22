@@ -63,5 +63,5 @@ coverage-final.json
 *.AppDir/
 electron-builder-cache/
 
-# NOTE: keep lockfiles (package-lock.json / yarn.lock) and the `icons/` directory in the repo.
+# NOTE: keep lockfiles (package-lock.json / yarn.lock) and the `game/assets/icons` directory in the repo.
 node_modules

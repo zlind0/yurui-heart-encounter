@@ -52,7 +52,7 @@ app.whenReady().then(() => {
   protocol.handle('app-icons', (request) => {
     const raw = request.url.slice('app-icons://'.length)
     const fileName = decodeURIComponent(raw)
-    const iconsDir = path.join(app.getAppPath(), '../icons')
+    const iconsDir = path.join(app.getAppPath(), '../assets/icons')
     const filePath = path.join(iconsDir, fileName)
     return net.fetch(pathToFileURL(filePath).toString())
   })

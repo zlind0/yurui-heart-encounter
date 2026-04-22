@@ -3,13 +3,20 @@
 
 欢迎来到「心动邂逅」～ 这里是一款小小的抽卡恋爱演示游戏，画风软糯、台词甜甜的，适合想要被萌化的你 (｡>ω<｡)
 
-主要玩法小提示
+![可爱截图1](screenshots/1.png)
+
+![可爱截图2](screenshots/2.png)
+
+![可爱截图3](screenshots/3.png)
+
+
+## 主要玩法小提示
 - 抽卡（花费 `gems` 或 `tickets`），游戏有保底机制。
 - 收集角色并提升亲密度以解锁专属台词与事件。
 - 可与角色进行「对话」「送礼」「约会」等互动。
 - 游戏进度会保存在本地（开发时为浏览器的 `localStorage`）。
 
-快速开始（开发模式）
+## 快速开始（开发模式）
 
 1. 安装依赖
 
@@ -29,12 +36,6 @@ npm run dev
 npm run build
 ```
 
-（提示：默认项目未完整配置为可发布的安装包，如需打包成 macOS 或 Windows 应用，可后续添加 `electron-builder` 或 `electron-forge`。）
 
-![可爱截图1](docs/screenshots/screenshot1.png)
-
-![可爱截图2](docs/screenshots/screenshot2.png)
-
-![可爱截图3](docs/screenshots/screenshot3.png)
 
 
